@@ -13,7 +13,8 @@ export interface Project {
   videoUrl: string;
   duration: string;
   directVideo?: string;
-  manualThumb?: string; 
+  manualThumb?: string;
+  isCategoryCover?: boolean;
 }
 const query = `*[_type == "work"] | order(_createdAt desc){
   _id,
@@ -22,7 +23,8 @@ const query = `*[_type == "work"] | order(_createdAt desc){
   duration,
   "videoUrl": link,
   "directVideo": customVideo.asset->url,
-  "manualThumb": manualThumb.asset->url
+  "manualThumb": manualThumb.asset->url,
+  isCategoryCover
 }`;
 
 export const revalidate = 60; // every minute
